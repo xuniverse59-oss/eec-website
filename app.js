@@ -1,5 +1,5 @@
 import {createClient} from "https://esm.sh/@supabase/supabase-js@2";
-const URL="YOUR_SUPABASE_URL", KEY="YOUR_SUPABASE_ANON_KEY"; const db=createClient(URL,KEY);
+const URL="https://cfeautgqsttwopmlvbpt.supabase.co", KEY="sb_publishable_RiSLSzFZkt4XdbW7ASatTQ_OTmaQ6H0"; const db=createClient(URL,KEY);
 const $=s=>document.querySelector(s);
 async function seasons(){const {data}=await db.from("seasons").select("*").order("season_no",{ascending:false});return data||[]}
 async function loadHome(){let s=await seasons();let c=s.find(x=>x.is_current)||s[0];if(c){$("#seasonName").textContent=`Season ${c.season_no} — ${c.title||"Elite Eight Championship"}`;$("#seasonDesc").textContent=c.description||"Registration and championship information.";};let {data:n}=await db.from("notices").select("*").eq("published",true).order("created_at",{ascending:false}).limit(1);if($("#notice"))$("#notice").innerHTML=n?.[0]?`<b>${n[0].title}</b><p class="muted">${n[0].body}</p>`:"No notices.";loadPlayers()}
